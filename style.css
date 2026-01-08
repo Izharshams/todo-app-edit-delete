@@ -1,0 +1,206 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background-color: #0d0221;
+  background-image: 
+    linear-gradient(rgba(18, 113, 255, 0.1) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(18, 113, 255, 0.1) 2px, transparent 2px);
+  background-size: 40px 40px;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.bg-video, .overlay {
+  display: none;
+}
+
+.main {
+  width: 100%;
+  max-width: 450px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+}
+
+form {
+  width: 100%;
+  z-index: 10;
+}
+
+fieldset {
+  border: 4px solid #00f2ff;
+  background: #1a1a2e;
+  padding: 20px;
+  border-radius: 0 0 20px 20px;
+  display: flex;
+  gap: 10px;
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.4), inset 0 0 15px rgba(0, 0, 0, 0.5);
+  border-top: none;
+  position: relative;
+}
+
+legend {
+  position: absolute;
+  top: -45px;
+  left: -4px;
+  background: #ff0055;
+  color: #fff;
+  padding: 8px 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 4px solid #00f2ff;
+  border-bottom: none;
+  font-size: 16px;
+  text-shadow: 2px 2px #000;
+}
+
+.userInput {
+  flex: 1;
+  background: #000;
+  border: 2px solid #333;
+  padding: 12px;
+  color: #00f2ff;
+  font-weight: bold;
+  outline: none;
+  border-radius: 4px;
+}
+
+.userInput:focus {
+  border-color: #ffde00;
+  box-shadow: 0 0 10px #ffde00;
+}
+
+form button {
+  background: #ffde00;
+  color: #000;
+  border: none;
+  padding: 0 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 #b39b00;
+}
+
+form button:hover {
+  transform: scale(1.15) rotate(-3deg);
+}
+
+.result {
+  width: 100%;
+  height: 400px;
+  background: rgba(20, 20, 40, 0.9);
+  border: 4px solid #00f2ff;
+  margin-top: 15px;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+  scrollbar-width: thin;
+  scrollbar-color: #ff0055 #1a1a2e;
+}
+
+.result::-webkit-scrollbar {
+  width: 8px;
+}
+
+.result::-webkit-scrollbar-thumb {
+  background: #ff0055;
+  border-radius: 4px;
+}
+
+.dynamic {
+  background: #252545;
+  border-left: 5px solid #00ff00;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.8) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.userValue {
+  flex: 1;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.dynamic button {
+  padding: 6px 12px;
+  border: none;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 10px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: 0.2s;
+}
+
+.dynamic button:nth-of-type(1) {
+  background: #00f2ff;
+  color: #000;
+  box-shadow: 2px 2px 0 #0088cc;
+}
+
+.dynamic button:nth-of-type(2) {
+  background: #ff0055;
+  color: #fff;
+  box-shadow: 2px 2px 0 #80002b;
+}
+
+.dynamic button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+@media (max-width: 400px) {
+  .main { padding: 10px; }
+  fieldset { padding: 15px; }
+  .result { height: 350px; }
+}
+
+@media (max-width: 350px) {
+  legend { font-size: 14px; top: -40px; }
+  .userInput { padding: 10px; font-size: 13px; }
+  form button { padding: 0 15px; }
+}
+
+@media (max-width: 299px) {
+  fieldset { flex-direction: column; }
+  form button { padding: 10px; width: 100%; }
+  .result { height: 300px; }
+  .dynamic { flex-wrap: wrap; }
+  .userValue { width: 100%; flex: none; margin-bottom: 5px; }
+}
+
+@media (max-width: 250px) {
+  .main { margin-top: 50px; }
+  legend { width: 90%; text-align: center; }
+  .dynamic button { flex: 1; text-align: center; }
+}
+
+@media (max-width: 200px) {
+  fieldset { padding: 8px; }
+  .result { padding: 5px; }
+  .userValue { font-size: 12px; }
+}
